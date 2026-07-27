@@ -1,16 +1,19 @@
 .app {
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
+  padding-bottom: calc(var(--bottom-nav-height) + var(--safe-bottom));
+  background: var(--dark-bg, #050e18);
 }
 
-main {
+.app-main {
   flex: 1;
-  margin-top: 60px; /* To account for fixed navbar */
+  width: 100%;
 }
 
-h2 {
-  font-size: 2.5rem;
-  text-align: center;
-  margin-bottom: 40px;
+@media (min-width: 900px) {
+  .app {
+    padding-bottom: 0;
+  }
 }
