@@ -17,6 +17,15 @@
   margin-bottom: 20px;
 }
 
+.footer-area {
+  max-width: 820px;
+  margin: 28px auto 0;
+  text-align: center;
+  color: #f0f0f0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
 .footer-bottom {
   text-align: center;
   margin-top: 40px;

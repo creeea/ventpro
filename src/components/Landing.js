@@ -1,42 +1,39 @@
-import React, { useState } from 'react';
+import React, { useEffect } from 'react';
 import './Landing.css';
+import Navbar from './Navbar';
 import Services from './Services';
+import Audiences, { OfferProvider, Offer } from './Audiences';
 import Team from './Team';
 import References from './References';
 
 function Landing() {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  useEffect(() => {
+    const id = window.location.hash.replace('#', '');
+    if (!id) return;
+    const scrollToTarget = () => {
+      document.getElementById(id)?.scrollIntoView();
+    };
+    scrollToTarget();
+    const timer = window.setTimeout(scrollToTarget, 50);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   return (
     <>
-      <nav className="navbar">
-        <div className="navbar-container">
-          <div className="navbar-logo">
-            
-          </div>
-          <div className={`navbar-links ${isMenuOpen ? 'active' : ''}`}>
-            <a href="#services" onClick={() => setIsMenuOpen(false)}>Dienstleistungen</a>
-            <a href="#references" onClick={() => setIsMenuOpen(false)}>Partner</a>
-            <a href="#team" onClick={() => setIsMenuOpen(false)}>Team</a>
-            <a href="#footer" onClick={() => setIsMenuOpen(false)}>Kontakt</a>
-          </div>
-          <div className="mobile-menu-button" onClick={() => setIsMenuOpen(!isMenuOpen)}>
-            <span></span>
-            <span></span>
-            <span></span>
-          </div>
-        </div>
-      </nav>
+      <Navbar />
 
       <div className="hero" id="hero">
         <div className="hero-content">
           <div className="hero-text">
-            <h1>Ihr Fachexperte für <span className="highlighted-text-no-underline">Lüftungshygiene</span></h1>
+            <h1><span className="hero-line">Lüftungsreinigung</span> <span className="hero-line-rest"><span className="hero-and">und </span><span className="highlighted-text-no-underline">Hygieneinspektion</span></span></h1>
             <p className="hero-description">
-              Ob einfache Lüftungsanlagen oder komplexe Systeme. Als erfahrene Spezialisten in der Lüftungshygiene garantieren wir Ihnen nicht nur höchste Reinigungsstandards, sondern auch einen professionellen Service der überzeugt.
+              Professionelle Lüftungsreinigung in Luzern und der Zentralschweiz. Ventpro reinigt Lüftungsanlagen, Lüftungsleitungen und Lüftungskanäle und führt Hygieneinspektionen durch.
             </p>
-            <p className="contact-prompt">Kontaktieren Sie uns, wir sind gerne für Sie da.</p>
+            <p className="contact-prompt">Fordern Sie unverbindlich eine Offerte an.</p>
             <div className="hero-buttons">
+              <a href="#offerte" className="hero-button hero-button-primary">
+                Offerte anfordern
+              </a>
               <a href="tel:+41783316102" className="hero-button">
                 <i className="fas fa-phone"></i> +41 78 331 61 01
               </a>
@@ -46,8 +43,8 @@ function Landing() {
             </div>
           </div>
           <div className="circle-animation">
-            <img src={process.env.PUBLIC_URL + '/logo_outside.png'} alt="VentPro Logo" className="logo-image" />
-            <img src={process.env.PUBLIC_URL + '/logo_inside.png'} alt="VentPro Logo Inner" className="logo-image-inner" />
+            <img src={process.env.PUBLIC_URL + '/logo_outside.png'} alt="Logo der Ventpro GmbH, Lüftungsreinigung aus Horw" className="logo-image" />
+            <img src={process.env.PUBLIC_URL + '/logo_inside.png'} alt="" className="logo-image-inner" />
             <div className="air-dots">
               {[...Array(40)].map((_, i) => (
                 <div key={i} className={`air-dot ${i % 3 === 0 ? 'white' : ''}`}></div>
@@ -57,15 +54,17 @@ function Landing() {
           <div className="hero-separator"></div>
         </div>
       </div>
-      <div id="services">
-        <Services />
-      </div>
-      <div id="references">
+      <OfferProvider>
+        <Audiences />
+        <div id="services">
+          <Services />
+        </div>
         <References />
-      </div>
-      <div id="team">
-        <Team />
-      </div>
+        <div id="team">
+          <Team />
+        </div>
+        <Offer />
+      </OfferProvider>
     </>
   );
 }

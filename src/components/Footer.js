@@ -44,6 +44,12 @@ function Footer() {
           </p>
         </div>
       </div>
+      <p className="footer-area">
+        <a href="/lueftungsreinigung" className="footer-text-link">Lüftungsreinigung</a>
+        {' '}und{' '}
+        <a href="/hygieneinspektion" className="footer-text-link">Hygieneinspektion</a>
+        {' '}in Horw, Luzern, Kriens, Ebikon, Emmen, Rothenburg, Sursee, Zug, Nidwalden, Obwalden und Schwyz.
+      </p>
       <div className="footer-bottom">
         <p>&copy; 2025 VentPro. All rights reserved.</p>
       </div>

@@ -44,7 +44,7 @@ const Team = () => {
                   <li>Hygieneinspektor A</li>
                   <li>Lüftungsanlagenbauer EFZ</li>
                   <li>Gebäudetechnikplaner Lüftung EFZ</li>
-                  <li>Dipl. Gebäudetechniker HF mit Schwerpunkt Klima (in Ausbildung)</li>
+                  <li>Dipl. Gebäudetechniker HF mit Schwerpunkt Klima</li>
                 </ul>
               </div>
             </div>
