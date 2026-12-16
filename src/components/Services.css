@@ -28,6 +28,11 @@
   transition: transform 0.3s ease;
   border: 1px solid #333;
   position: relative;
+  background-image:
+    linear-gradient(rgba(5, 17, 26, 0.76), rgba(5, 17, 26, 0.68)),
+    var(--service-image);
+  background-position: center;
+  background-size: cover;
 }
 
 .service-card:hover {
