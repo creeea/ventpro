@@ -21,7 +21,7 @@
 .logo-track {
   display: flex;
   width: max-content;
-  animation: logo-scroll 28s linear infinite;
+  animation: logo-scroll calc(4s * var(--logo-count)) linear infinite;
 }
 
 .logo-item {
@@ -40,6 +40,12 @@
   height: auto;
   margin: 0;
   object-fit: contain;
+}
+
+.logo-item img.customer-on-dark {
+  width: 100%;
+  object-fit: cover;
+  filter: url(#customer-on-dark);
 }
 
 @keyframes logo-scroll {

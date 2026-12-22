@@ -83,6 +83,46 @@ test('renders the privacy notice with all website providers', () => {
   expect(screen.getByRole('main')).toHaveTextContent(/Netlify.*Google Fonts.*Web3Forms/);
 });
 
+test.each(['/', '/referenzen'])('loads all customer logos before scrolling on %s', path => {
+  window.history.replaceState({}, '', path);
+  const { container } = render(<App />);
+  const track = container.querySelector('.logo-track');
+  const images = Array.from(track.querySelectorAll('img'));
+  expect(track.style.getPropertyValue('--logo-count')).toBe('10');
+  expect(images).toHaveLength(20);
+  expect(track.querySelector('img[alt="Gemeinde Horw"]')).toHaveAttribute('src', '/gemeinde-horw.webp');
+  expect(track.querySelectorAll('img[src="/kundenlogo-tuerkis.png"]')).toHaveLength(2);
+  expect(images[1]).toHaveAttribute('alt', 'AS Komfort');
+  expect(images[1]).toHaveAttribute('src', '/as-komfort.webp');
+  const firstPass = images.slice(0, images.length / 2);
+  expect(images.slice(firstPass.length).map(img => img.src)).toEqual(firstPass.map(img => img.src));
+  for (const img of firstPass) {
+    expect(img).toHaveAttribute('loading', 'eager');
+    expect(readFileSync('public' + img.getAttribute('src')).length).toBeGreaterThan(0);
+  }
+});
+
+test('lists individual projects after the customer logos and cycles through full photos', () => {
+  window.history.replaceState({}, '', '/');
+  const { container } = render(<App />);
+  const section = container.querySelector('#references + #projekte');
+  const cards = section.querySelectorAll('.project-card');
+  expect(cards).toHaveLength(21);
+  expect(new Set(Array.from(cards, card => card.textContent)).size).toBe(21);
+  for (const card of cards) {
+    expect(readFileSync('public' + card.querySelector('img').getAttribute('src')).length).toBeGreaterThan(0);
+  }
+  const dialog = section.querySelector('dialog');
+  dialog.showModal = jest.fn();
+  fireEvent.click(cards[20]);
+  expect(dialog.showModal).toHaveBeenCalled();
+  expect(dialog.querySelector('h3')).toHaveTextContent('Coop Sarnen');
+  fireEvent.click(dialog.querySelector('[aria-label="Nächstes Projekt"]'));
+  expect(dialog.querySelector('h3')).toHaveTextContent('Geistlich Pharma Wohlhausen');
+  fireEvent.keyDown(dialog, { key: 'ArrowLeft' });
+  expect(dialog.querySelector('img')).toHaveAttribute('src', '/projekte/coop-sarnen.webp');
+});
+
 test('all subpages are included in the sitemap and Netlify rewrites', () => {
   const sitemap = readFileSync('public/sitemap.xml', 'utf8');
   const rules = readFileSync('public/_redirects', 'utf8').trim().split(/\r?\n/).map(line => line.split(/\s+/));

@@ -5,6 +5,7 @@ import Services from './Services';
 import Audiences, { OfferProvider, Offer } from './Audiences';
 import Team from './Team';
 import References from './References';
+import Projects from './Projects';
 import Results from './Results';
 
 function Landing() {
@@ -67,6 +68,7 @@ function Landing() {
         </div>
         <Results />
         <References />
+        <Projects />
         <Team />
         <Offer />
       </OfferProvider>

@@ -32,7 +32,7 @@ export const pages = [
   })),
   {
     path: '/referenzen',
-    title: 'Referenzprojekte und Lüftungsreinigung im Vergleich | Ventpro GmbH',
+    title: 'Kunden und Lüftungsreinigung im Vergleich | Ventpro GmbH',
     description: 'Ventpro zeigt Beispiele aus der Lüftungsreinigung. Vergleichen Sie Lüftungsanschluss und Leitung vor und nach der Reinigung anhand unserer Originalaufnahmen.',
   },
   {

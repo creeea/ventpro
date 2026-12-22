@@ -2,6 +2,7 @@ import React from 'react';
 import Navbar from './Navbar';
 import Team from './Team';
 import References from './References';
+import Projects from './Projects';
 import Results from './Results';
 import { Offer, OfferProvider } from './Audiences';
 import './CompanyPage.css';
@@ -15,10 +16,11 @@ export default function CompanyPage({ path }) {
         {path === '/ueber-uns' && <Team standalone />}
         {path === '/referenzen' && (
           <>
-            <h1>Referenzprojekte der Ventpro GmbH</h1>
+            <h1>Kunden und Projekte der Ventpro GmbH</h1>
             <p>Die Aufnahmen zeigen einen Lüftungsanschluss und eine Lüftungsleitung vor und nach der Reinigung. Mit den Schiebereglern können Sie die Ablagerungen und die gereinigten Innenflächen direkt vergleichen.</p>
             <Results />
             <References />
+            <Projects />
           </>
         )}
         {path === '/kontakt' && (

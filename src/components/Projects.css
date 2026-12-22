@@ -1,0 +1,123 @@
+.projects {
+  position: relative;
+  width: min(94%, 1320px);
+  margin: 0 auto;
+  padding: 20px 0 40px;
+  scroll-margin-top: 80px;
+  text-align: center;
+}
+
+.projects h2 {
+  margin: 0 0 32px;
+  font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+  text-wrap: balance;
+}
+
+.project-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 48px) / 3);
+  gap: 24px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.project-track::-webkit-scrollbar { display: none; }
+
+.projects button {
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  padding: 0;
+}
+
+.projects button:focus-visible { outline: 3px solid white; outline-offset: -4px; }
+
+.projects .project-card {
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  background: #1b1b1b;
+  border: 1px solid #363636;
+  border-radius: 16px;
+  color: #29b5eb;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: zoom-in;
+}
+
+.project-card span {
+  display: grid;
+  place-items: center;
+  min-height: 2.8em;
+  flex: 1;
+  padding: 12px;
+  text-wrap: balance;
+}
+
+.project-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 5 / 3;
+  object-fit: cover;
+  margin: 0;
+}
+
+.project-card img[src$="alterswohnheim-sonne-inwil.jpg"] {
+  object-fit: scale-down;
+}
+
+.project-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 24px;
+  font-variant-numeric: tabular-nums;
+}
+
+.project-controls span { min-width: 6em; }
+
+.project-controls button, .projects .project-close {
+  width: 44px;
+  height: 44px;
+  border: 1px solid #20ade5;
+  border-radius: 50%;
+  background: #141414;
+  font-size: 1.45rem;
+  line-height: 1;
+}
+
+.project-card:hover { border-color: #20ade5; }
+.project-controls button:hover, .projects .project-close:hover { background: #20ade5; color: #101010; }
+
+.project-view {
+  width: min(92vw, 1100px);
+  box-sizing: border-box;
+  padding: 16px;
+  border: 1px solid #414141;
+  border-radius: 16px;
+  color: white;
+  background: #171717;
+}
+
+.project-view::backdrop { background: #000d; }
+.project-close { position: absolute; right: 12px; top: 12px; }
+.project-view h3 { margin: 0 42px 18px; line-height: 1.5; padding-block: 5px; }
+.project-view img { display: block; margin: auto; max-height: 65vh; width: auto; height: auto; }
+
+@media (max-width: 960px) {
+  .project-track { grid-auto-columns: calc((100% - 24px) / 2); }
+}
+
+@media (max-width: 640px) {
+  .projects { max-width: 440px; }
+  .project-track { grid-auto-columns: 100%; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-track { scroll-behavior: smooth; }
+}
