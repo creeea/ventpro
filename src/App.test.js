@@ -102,10 +102,22 @@ test.each(['/', '/referenzen'])('loads all customer logos before scrolling on %s
   }
 });
 
-test('lists individual projects after the customer logos and cycles through full photos', () => {
+test('shows the homepage sections in order and keeps both comparisons independent', () => {
   window.history.replaceState({}, '', '/');
   const { container } = render(<App />);
-  const section = container.querySelector('#references + #projekte');
+  expect(container.querySelector('#services + #projekte + #references + #ergebnisse + #team')).toBeInTheDocument();
+  const sliders = container.querySelectorAll('#ergebnisse input[type="range"]');
+  expect(sliders).toHaveLength(2);
+  fireEvent.change(sliders[0], { target: { value: '25' } });
+  fireEvent.change(sliders[1], { target: { value: '75' } });
+  expect(sliders[0].closest('.comparison').style.getPropertyValue('--split')).toBe('25%');
+  expect(sliders[1].closest('.comparison').style.getPropertyValue('--split')).toBe('75%');
+});
+
+test('lists individual projects and cycles through full photos', () => {
+  window.history.replaceState({}, '', '/');
+  const { container } = render(<App />);
+  const section = container.querySelector('#projekte');
   const cards = section.querySelectorAll('.project-card');
   expect(cards).toHaveLength(21);
   expect(new Set(Array.from(cards, card => card.textContent)).size).toBe(21);

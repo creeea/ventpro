@@ -66,9 +66,9 @@ function Landing() {
         <div id="services">
           <Services />
         </div>
-        <Results />
-        <References />
         <Projects />
+        <References />
+        <Results />
         <Team />
         <Offer />
       </OfferProvider>
