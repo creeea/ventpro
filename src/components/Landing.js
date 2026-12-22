@@ -5,6 +5,7 @@ import Services from './Services';
 import Audiences, { OfferProvider, Offer } from './Audiences';
 import Team from './Team';
 import References from './References';
+import Results from './Results';
 
 function Landing() {
   useEffect(() => {
@@ -24,17 +25,22 @@ function Landing() {
 
       <div className="hero" id="hero">
         <div className="hero-content">
+          <header className="hero-heading">
+            <h1>Lüftungsreinigung und <span className="highlighted-text-no-underline">Hygieneinspektion</span></h1>
+            <p className="hero-subtitle">Ihr Spezialist für Lüftungshygiene</p>
+          </header>
           <div className="hero-text">
-            <h1><span className="hero-line">Lüftungsreinigung</span> <span className="hero-line-rest"><span className="hero-and">und </span><span className="highlighted-text-no-underline">Hygieneinspektion</span></span></h1>
             <p className="hero-description">
-              Professionelle Lüftungsreinigung in Luzern und der Zentralschweiz. Ventpro reinigt Lüftungsanlagen, Lüftungsleitungen und Lüftungskanäle und führt Hygieneinspektionen durch.
+              Die Ventpro GmbH ist auf die professionelle Lüftungsreinigung in Luzern und der gesamten
+              Zentralschweiz spezialisiert. Wir reinigen Lüftungsanlagen und Lüftungsleitungen in
+              Wohnhäusern, Gewerbe- und Industriebauten. Bei der Hygieneinspektion prüfen wir den
+              Zustand Ihrer Anlage und zeigen Ihnen, wo Handlungsbedarf besteht.
             </p>
-            <p className="contact-prompt">Fordern Sie unverbindlich eine Offerte an.</p>
             <div className="hero-buttons">
               <a href="#offerte" className="hero-button hero-button-primary">
-                Offerte anfordern
+                Unverbindliche Offerte anfordern
               </a>
-              <a href="tel:+41783316102" className="hero-button">
+              <a href="tel:+41783316101" className="hero-button">
                 <i className="fas fa-phone"></i> +41 78 331 61 01
               </a>
               <a href="mailto:info@ventpro.ch" className="hero-button">
@@ -45,7 +51,7 @@ function Landing() {
           <div className="circle-animation">
             <img src={process.env.PUBLIC_URL + '/logo_outside.png'} alt="Logo der Ventpro GmbH, Lüftungsreinigung aus Horw" className="logo-image" />
             <img src={process.env.PUBLIC_URL + '/logo_inside.png'} alt="" className="logo-image-inner" />
-            <div className="air-dots">
+            <div className="air-dots" aria-hidden="true">
               {[...Array(40)].map((_, i) => (
                 <div key={i} className={`air-dot ${i % 3 === 0 ? 'white' : ''}`}></div>
               ))}
@@ -59,14 +65,13 @@ function Landing() {
         <div id="services">
           <Services />
         </div>
+        <Results />
         <References />
-        <div id="team">
-          <Team />
-        </div>
+        <Team />
         <Offer />
       </OfferProvider>
     </>
   );
 }
 
-export default Landing; 
+export default Landing;

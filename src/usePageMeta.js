@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 
 const HOME_TITLE = 'Lüftungsreinigung Luzern & Zentralschweiz | Ventpro GmbH';
 const HOME_DESCRIPTION =
-  'Ventpro ist Ihr Ansprechpartner für Lüftungsreinigungen und Hygieneinspektionen in Luzern und der Zentralschweiz. Jetzt unverbindlich Offerte anfragen.';
+  'Lüftungsreinigung in Luzern und der Zentralschweiz. Die Ventpro GmbH reinigt Lüftungsanlagen und Lüftungsleitungen und führt Hygieneinspektionen durch.';
 
 function usePageMeta({ title, description, path }) {
   useEffect(() => {
@@ -20,7 +20,7 @@ function usePageMeta({ title, description, path }) {
       document.head.appendChild(canonical);
     }
     const previousCanonical = canonical.getAttribute('href');
-    canonical.setAttribute('href', `${window.location.origin}${path}`);
+    canonical.setAttribute('href', `https://ventpro.ch${path}`);
 
     return () => {
       document.title = HOME_TITLE;

@@ -18,19 +18,6 @@ function Footer() {
           <p>Kleinwilhöhe 2<br />6048 Horw</p>
         </div>
         <div className="footer-section">
-          <h4>Über Uns</h4>
-          <p>
-            <a
-              href={`${process.env.PUBLIC_URL}/Vorstellung Ventpro.pdf`}
-              className="footer-text-link"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Vorstellung Ventpro
-            </a>
-          </p>
-        </div>
-        <div className="footer-section">
           <h4>AGB</h4>
           <p>
             <a
@@ -39,22 +26,20 @@ function Footer() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              AGB von Ventpro
+              AGB der Ventpro GmbH
             </a>
           </p>
         </div>
       </div>
       <p className="footer-area">
-        <a href="/lueftungsreinigung" className="footer-text-link">Lüftungsreinigung</a>
-        {' '}und{' '}
-        <a href="/hygieneinspektion" className="footer-text-link">Hygieneinspektion</a>
-        {' '}in Horw, Luzern, Kriens, Ebikon, Emmen, Rothenburg, Sursee, Zug, Nidwalden, Obwalden und Schwyz.
+        Lüftungsreinigung und Hygieneinspektion in Horw, Luzern, Kriens, Ebikon, Emmen, Rothenburg, Sursee, Zug, Nidwalden, Obwalden und Schwyz.
       </p>
       <div className="footer-bottom">
-        <p>&copy; 2025 VentPro. All rights reserved.</p>
+        <a className="footer-link" href="/datenschutz">Datenschutzerklärung</a>
+        <p>&copy; {new Date().getFullYear()} Ventpro GmbH. Alle Rechte vorbehalten.</p>
       </div>
     </footer>
   );
 }
 
-export default Footer; 
+export default Footer;

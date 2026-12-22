@@ -10,10 +10,10 @@ function Navbar({ hashBase = '' }) {
         <div className="navbar-logo"></div>
         <div className={`navbar-links ${isMenuOpen ? 'active' : ''}`}>
           <a href={`${hashBase}#offerte`} onClick={closeMenu}>Offerte</a>
-          <a href={`${hashBase}#services`} onClick={closeMenu}>Dienstleistungen</a>
-          <a href={`${hashBase}#references`} onClick={closeMenu}>Referenzen</a>
-          <a href={`${hashBase}#team`} onClick={closeMenu}>Team</a>
-          <a href={`${hashBase}#footer`} onClick={closeMenu}>Kontakt</a>
+          <a href={hashBase ? '/lueftungsreinigung' : '#services'} onClick={closeMenu}>Dienstleistungen</a>
+          <a href={hashBase ? '/referenzen' : '#references'} onClick={closeMenu}>Referenzen</a>
+          <a href={hashBase ? '/ueber-uns' : '#team'} onClick={closeMenu}>Über uns</a>
+          <a href={hashBase ? '/kontakt' : '#footer'} onClick={closeMenu}>Kontakt</a>
         </div>
         <div className="mobile-menu-button" onClick={() => setIsMenuOpen(!isMenuOpen)}>
           <span></span>

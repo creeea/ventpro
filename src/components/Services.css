@@ -15,7 +15,7 @@
   max-width: 1400px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 350px), 1fr));
   gap: 30px;
   padding: 0 50px;
 }
@@ -33,6 +33,63 @@
     var(--service-image);
   background-position: center;
   background-size: cover;
+}
+
+.service-link {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: clamp(210px, 20vw, 280px);
+  container-type: inline-size;
+  overflow-wrap: anywhere;
+  font-weight: 400;
+}
+
+.service-card.service-link h3 {
+  min-height: 2.5em;
+  margin: 0;
+  font-size: clamp(1.25rem, 8cqi, 2rem);
+  font-weight: 700;
+  line-height: 1.25;
+  text-wrap: balance;
+  hyphens: auto;
+  text-shadow: 0 2px 10px #000a;
+}
+
+.service-card.service-link p {
+  display: block;
+  min-height: 0;
+  margin: 14px 0 10px;
+  font-size: clamp(1rem, 5cqi, 1.125rem);
+  line-height: 1.55;
+  text-align: center;
+  text-wrap: balance;
+  color: #fff;
+  opacity: 1;
+}
+
+.service-link > span {
+  margin-top: auto;
+  padding-top: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  text-align: center;
+}
+
+.service-link:hover {
+  text-decoration: none;
+}
+
+.service-link:hover > span,
+.service-link:focus-visible > span {
+  text-decoration: underline;
+}
+
+.service-link:focus-visible {
+  outline: 3px solid #00aeef;
+  outline-offset: 4px;
 }
 
 .service-card:hover {
@@ -112,7 +169,7 @@
 
   .service-card {
     text-align: left;
-    padding: 20px 60px 25px;
+    padding: 20px 18px 25px;
     width: 100%;
     max-width: 340px;
   }

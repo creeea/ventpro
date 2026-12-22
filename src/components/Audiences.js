@@ -17,6 +17,7 @@ const GROUPS = [
   },
   {
     id: 'verwaltung',
+    organizationLabel: 'Verwaltung',
     title: 'Verwaltungen',
     focus: 'Mehrfamilienhäuser und Liegenschaften',
     text: 'Wir unterstützen Immobilienverwaltungen bei der fachgerechten Reinigung und Kontrolle von Lüftungsanlagen in Wohnliegenschaften. Von der Objektaufnahme bis zur Ausführung bieten wir eine zuverlässige und koordinierte Abwicklung.',
@@ -29,9 +30,10 @@ const GROUPS = [
   },
   {
     id: 'unternehmen',
+    organizationLabel: 'Unternehmen',
     title: 'Unternehmen',
     focus: 'Gewerbe, Industrie und öffentliche Gebäude',
-    text: 'Ventpro reinigt Lüftungsanlagen, Lüftungsleitungen und Lüftungskanäle in gewerblichen und öffentlichen Gebäuden. Wir unterstützen Unternehmen von der Beurteilung des Reinigungsumfangs bis zur fachgerechten Ausführung.',
+    text: 'Die Ventpro GmbH reinigt Lüftungsanlagen, Lüftungsleitungen und Lüftungskanäle in gewerblichen und öffentlichen Gebäuden. Wir unterstützen Unternehmen von der Beurteilung des Reinigungsumfangs bis zur fachgerechten Ausführung.',
     detail: [
       'Gerne offerieren wir Ihnen die Lüftungsreinigung für Ihre nächsten Submissionen und Kundenanfragen. Auch wenn sich in einem laufenden Projekt oder bei einem Serviceeinsatz Reinigungsbedarf zeigt, unterstützen wir Sie von der Begehung bis zur Ausführung.',
       'Die Ventpro GmbH in Horw ist auf die professionelle Reinigung von Lüftungsleitungen und -kanälen spezialisiert. Wir übernehmen Erstreinigungen vor der Inbetriebnahme ebenso wie umfangreiche Reinigungen bestehender Kanalnetze und Monoblöcke.',
@@ -47,9 +49,6 @@ const EMPTY = {
   email: '',
   company: '',
   address: '',
-  propertyType: '',
-  buildingType: '',
-  scope: '',
   note: '',
 };
 
@@ -66,6 +65,8 @@ export function OfferProvider({ children }) {
 
   const selectGroup = (id, scroll = true) => {
     setSelectedId(id);
+    if (id !== selectedId) setValues(current => ({ ...current, company: '' }));
+    setStatus((current) => (current === 'hint' ? 'idle' : current));
     if (!scroll) return;
     window.requestAnimationFrame(() => {
       document.getElementById('offerte')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -82,38 +83,27 @@ export function OfferProvider({ children }) {
     event.preventDefault();
     if (!selected || status === 'sending') return;
     if (event.currentTarget.elements.botcheck?.checked) return;
-    if (!values.name.trim() || !values.email.trim()) {
+    const required = [values.name, values.email, values.address, values.note];
+    if (selected.organizationLabel) required.push(values.company);
+    if (!required.every(value => value.trim())) {
       setStatus('hint');
       return;
     }
 
     const lines = [
       `Anfrageweg: ${selected.title}`,
-      'Online-Preis: keiner. Die Offerte berechnet Ventpro anhand dieser Angaben.',
+      'Online-Preis: keiner. Die Offerte berechnet die Ventpro GmbH anhand dieser Angaben.',
       `Name: ${values.name}`,
       `Telefon: ${values.phone}`,
       `E-Mail: ${values.email}`,
+      `Objektadresse: ${values.address.trim()}`,
     ];
 
-    if (selected.id === 'privat') {
-      lines.push(
-        `Objektart: ${values.propertyType}`,
-        `Objektadresse: ${values.address}`
-      );
+    if (selected.organizationLabel) {
+      lines.push(`${selected.organizationLabel}: ${values.company.trim()}`);
     }
 
-    if (selected.id === 'unternehmen') {
-      lines.push(
-        `Unternehmen: ${values.company}`,
-        `Standort: ${values.address}`,
-        `Gebäudeart: ${values.buildingType}`,
-        `Anlagen und Arbeiten: ${values.scope}`
-      );
-    }
-
-    if (values.note.trim()) {
-      lines.push(`Bemerkung: ${values.note.trim()}`);
-    }
+    lines.push(`Bemerkung: ${values.note.trim()}`);
 
     const subject = `Offertanfrage ${selected.title}`;
     setStatus('sending');
@@ -128,7 +118,7 @@ export function OfferProvider({ children }) {
         body: JSON.stringify({
           access_key: WEB3FORMS_ACCESS_KEY,
           subject,
-          from_name: 'Ventpro Website',
+          from_name: 'Ventpro GmbH | Website',
           name: values.name,
           email: values.email,
           phone: values.phone,
@@ -221,9 +211,12 @@ function Audiences() {
 
   return (
     <section className="services-section audiences-section" id="zielgruppen">
-      <h2>Für wen wir arbeiten</h2>
+      <p className="audience-experience">
+        <strong>30 Jahre</strong> Erfahrung in der Lüftungsbranche
+      </p>
+      <h2>Unsere Lösungen für Sie</h2>
       <p className="audiences-lead">
-        Wählen Sie Ihren Bereich. Die Offertanfrage fragt anschliessend nur die Angaben ab, die für diese Zielgruppe nötig sind.
+        Ob Privatperson, Immobilienverwaltung oder Unternehmen, wir bieten Ihnen professionelle Lüftungshygiene, abgestimmt auf Ihre individuellen Anforderungen.
       </p>
       <div className="services-grid">
         {GROUPS.map((group) => (
@@ -238,16 +231,6 @@ function Audiences() {
             <p className="audience-focus">{group.focus}</p>
           </button>
         ))}
-      </div>
-      <div className="audience-stats">
-        <div>
-          <p>Erfahrung in der Lüftungsbranche</p>
-          <strong>30 Jahre</strong>
-        </div>
-        <div>
-          <p>Ausgeführte Aufträge</p>
-          <strong>269</strong>
-        </div>
       </div>
       {open && (
         <div className="audience-modal" onClick={() => setOpenId(null)}>
@@ -273,6 +256,8 @@ function Audiences() {
   );
 }
 
+const requiredHint = 'Bitte füllen Sie alle Pflichtfelder aus, damit wir Ihre Anfrage bearbeiten können. Vielen Dank!';
+
 export function Offer() {
   const { selected, selectGroup, values, update, submit, status } = useOffer();
 
@@ -286,11 +271,7 @@ export function Offer() {
       </p>
       <form className="offer-form" onSubmit={submit}>
         <input type="checkbox" name="botcheck" className="offer-botcheck" tabIndex={-1} autoComplete="off" aria-hidden="true" />
-        <fieldset className="offer-groups">
-          <legend>
-            Zielgruppe
-            <abbr className="offer-required" title="Pflichtfeld">*</abbr>
-          </legend>
+        <fieldset className="offer-groups" aria-label="Kundengruppe">
           {GROUPS.map((group) => (
             <label key={group.id} className={selected?.id === group.id ? 'is-selected' : ''}>
               <input
@@ -305,7 +286,6 @@ export function Offer() {
             </label>
           ))}
         </fieldset>
-        <p className="offer-soft">Mit * markierte Angaben brauchen wir zur Rückmeldung. Der Rest ist freiwillig.</p>
         <div className="offer-grid">
           <label>
             <span>
@@ -326,73 +306,38 @@ export function Offer() {
             <input type="email" name="email" value={values.email} onChange={update('email')} autoComplete="email" />
           </label>
 
-          {selected?.id === 'unternehmen' && (
+          {selected?.organizationLabel && (
             <label>
-              Unternehmen
-              <input type="text" name="company" value={values.company} onChange={update('company')} />
+              <span>{selected.organizationLabel}<abbr className="offer-required" title="Pflichtfeld">*</abbr></span>
+              <input type="text" name="company" aria-required="true" autoComplete="organization" value={values.company} onChange={update('company')} />
             </label>
           )}
 
-          {selected?.id === 'privat' && (
-            <>
-              <label>
-                Objektart
-                <select name="propertyType" value={values.propertyType} onChange={update('propertyType')}>
-                  <option value="">Bitte wählen</option>
-                  <option>Wohnung</option>
-                  <option>Einfamilienhaus</option>
-                </select>
-              </label>
-              <label className="offer-span">
-                Objektadresse
-                <input type="text" name="address" value={values.address} onChange={update('address')} />
-              </label>
-            </>
-          )}
-
-          {selected?.id === 'unternehmen' && (
-            <>
-              <label>
-                Standort
-                <input type="text" name="address" value={values.address} onChange={update('address')} />
-              </label>
-              <label>
-                Gebäudeart
-                <select name="buildingType" value={values.buildingType} onChange={update('buildingType')}>
-                  <option value="">Bitte wählen</option>
-                  <option>Gewerbe</option>
-                  <option>Industrie</option>
-                  <option>Büro</option>
-                  <option>Gastronomie</option>
-                  <option>Öffentliches Gebäude</option>
-                </select>
-              </label>
-              <label className="offer-span">
-                Anlagen und Arbeiten
-                <textarea
-                  name="scope"
-                  value={values.scope}
-                  onChange={update('scope')}
-                  placeholder="Welche Anlagen gereinigt oder kontrolliert werden sollen"
-                />
-              </label>
-            </>
-          )}
+          <label className={selected?.organizationLabel ? 'offer-span' : undefined}>
+            <span>Objektadresse<abbr className="offer-required" title="Pflichtfeld">*</abbr></span>
+            <input type="text" name="address" aria-required="true" value={values.address} onChange={update('address')} />
+          </label>
 
           <label className="offer-span">
-            Bemerkung
-            <textarea name="note" value={values.note} onChange={update('note')} />
+            <span>Bemerkung<abbr className="offer-required" title="Pflichtfeld">*</abbr></span>
+            <textarea name="note" aria-required="true" value={values.note} onChange={update('note')} />
           </label>
         </div>
 
-        <button type="submit" className="hero-button offer-submit" disabled={!selected || status === 'sending'}>
+        <p className="offer-privacy" id="offer-privacy">
+          Beim Absenden übermittelt Web3Forms Ihre Angaben an die Ventpro GmbH. Dabei können Ihre Daten
+          unter anderem in Indien und den USA bearbeitet werden. Mehr dazu in der{' '}
+          <a href="/datenschutz" target="_blank" rel="noopener noreferrer">Datenschutzerklärung</a> (neuer Tab).
+          Alternativ erreichen Sie uns direkt unter <a href="mailto:info@ventpro.ch">info@ventpro.ch</a>.
+        </p>
+        <button type="submit" className="hero-button offer-submit" aria-describedby="offer-privacy" disabled={!selected || status === 'sending'}>
           {status === 'sending' ? 'Wird gesendet …' : 'Offerte anfordern'}
         </button>
         {status === 'hint' && (
-          <p className="offer-status" role="status">Name und E-Mail brauchen wir für die Anfrage.</p>
+          <p className="offer-status" role="status">{requiredHint}</p>
         )}
         {status === 'sent' && (
-          <p className="offer-status" role="status">Die Anfrage ist unterwegs. Ventpro meldet sich bei Ihnen.</p>
+          <p className="offer-status" role="status">Die Anfrage ist unterwegs. Die Ventpro GmbH meldet sich bei Ihnen.</p>
         )}
         {status === 'error' && (
           <p className="offer-status is-error" role="alert">Die Anfrage konnte nicht gesendet werden. Bitte versuchen Sie es erneut oder schreiben Sie an info@ventpro.ch.</p>

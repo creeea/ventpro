@@ -21,7 +21,7 @@ function References() {
         <div className="logo-track">
           {band.map((logo, index) => (
             <div className="logo-item" key={`${logo.alt}-${index}`} aria-hidden={index >= LOGOS.length}>
-              <img src={process.env.PUBLIC_URL + logo.src} alt={index >= LOGOS.length ? '' : logo.alt} />
+              <img loading="lazy" src={process.env.PUBLIC_URL + logo.src} alt={index >= LOGOS.length ? '' : logo.alt} />
             </div>
           ))}
         </div>

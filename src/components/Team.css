@@ -1,4 +1,5 @@
 .team {
+  box-sizing: border-box;
   width: 100%;
   padding: 30px 20px;
   min-height: auto;
@@ -29,8 +30,17 @@
   text-align: center;
   color: #fff;
   font-size: 3rem;
-  margin-bottom: 80px;
+  margin-bottom: 16px;
   font-weight: 600;
+}
+
+.team-subtitle {
+  margin: 0 auto clamp(12px, 2vw, 32px);
+  text-align: center;
+  text-wrap: balance;
+  color: #f0f0f0;
+  font-size: clamp(1.05rem, 1.6vw, 1.5rem);
+  line-height: 1.5;
 }
 
 .team-description-card {
@@ -104,6 +114,38 @@
   font-style: italic;
 }
 
+.team-summary {
+  max-width: 1020px;
+  margin: 18px auto 0;
+  padding: 0 12px;
+  color: #f0f0f0;
+  font-size: clamp(1rem, 1.35vw, 1.15rem);
+  line-height: 1.75;
+  text-align: center;
+  text-wrap: pretty;
+  hyphens: none;
+}
+
+.team-summary p {
+  margin: 0;
+  font-size: inherit;
+}
+
+.team-summary p + p {
+  margin-top: 1em;
+}
+
+.team-summary strong {
+  color: #00aeef;
+}
+
+@media (max-width: 600px) {
+  .team-summary {
+    text-align: left;
+    padding: 0;
+  }
+}
+
 .team-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -167,6 +209,13 @@
   font-size: 1.1rem;
   line-height: 1.8;
   margin: 0;
+}
+
+.team-email a,
+.team-phone a {
+  color: inherit;
+  font-weight: inherit;
+  text-underline-offset: 3px;
 }
 
 .team-email {
@@ -245,7 +294,6 @@
   
   .team h2 {
     font-size: 2.5rem;
-    margin-bottom: 60px;
   }
   
   .team-icon {
@@ -261,7 +309,6 @@
 
   .team h2 {
     font-size: 2rem;
-    margin-bottom: 40px;
   }
 
   .team-item {

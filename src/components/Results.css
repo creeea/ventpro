@@ -1,0 +1,127 @@
+.results {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 54px clamp(20px, 5vw, 70px);
+  scroll-margin-top: 74px;
+  text-align: center;
+}
+
+.results h2 {
+  font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+  margin: 0 0 clamp(24px, 3vw, 40px);
+  text-wrap: balance;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px;
+}
+
+.results figure { margin: 0; }
+
+.comparison {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #171c20;
+  box-shadow: 0 8px 24px #0005;
+}
+
+.comparison img, .comparison .before, .comparison input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  object-fit: cover;
+}
+
+.comparison .before { clip-path: inset(0 calc(100% - var(--split)) 0 0); }
+
+/* Align the openings in the original photos, independently of the slider. */
+.opening .before img { object-position: center 56%; }
+.opening .after {
+  object-position: center 74%;
+  transform: translateX(-6%) scale(1.13);
+  filter: saturate(.65) brightness(1.05);
+}
+.duct .before img { object-position: center 10%; }
+.duct .after {
+  object-position: center bottom;
+  transform: translateX(9%) scale(1.19);
+  filter: saturate(.12) brightness(1.12) contrast(1.13);
+}
+
+.duct {
+  isolation: isolate;
+}
+
+.duct .after { z-index: -2; }
+
+.duct::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: conic-gradient(at 47% 60%,
+    transparent 12deg, #e2f4ff45 43deg, transparent 71deg,
+    transparent 214deg, #deefff36 243deg, transparent 274deg,
+    #e2f4ff1f 326deg, transparent 355deg);
+  mask-image: radial-gradient(circle at 47% 60%, transparent 16%, black 48%);
+  mix-blend-mode: screen;
+}
+
+.comparison span {
+  position: absolute;
+  top: 16px;
+  background: #08131ee6;
+  color: white;
+  font-weight: 600;
+  font-size: .9rem;
+  border-radius: 6px;
+  padding: 6px 14px;
+}
+.comparison .before-label { left: 16px; }
+.comparison .after-label { right: 16px; }
+
+.comparison-line {
+  position: absolute;
+  left: var(--split);
+  height: 100%;
+  width: 3px;
+  transform: translateX(-50%);
+  background: white;
+  box-shadow: 0 0 5px #0006;
+}
+
+.comparison-line svg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 31px;
+  padding: 7px;
+  background: #00aeef;
+  color: #061d29;
+  border: 3px solid white;
+  border-radius: 50%;
+  box-shadow: 0 2px 12px #0006;
+}
+
+.comparison input {
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+.comparison:focus-within {
+  outline: 3px solid #00aeef;
+  outline-offset: 4px;
+}
+
+@media (max-width: 760px) {
+  .results-grid { grid-template-columns: 1fr; max-width: 500px; margin: auto; }
+}
