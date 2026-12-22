@@ -141,7 +141,6 @@
 
 @media (max-width: 600px) {
   .team-summary {
-    text-align: left;
     padding: 0;
   }
 }
