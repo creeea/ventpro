@@ -130,7 +130,7 @@ test('lists individual projects and cycles through full photos', () => {
   expect(dialog.showModal).toHaveBeenCalled();
   expect(dialog.querySelector('h3')).toHaveTextContent('Coop Sarnen');
   fireEvent.click(dialog.querySelector('[aria-label="Nächstes Projekt"]'));
-  expect(dialog.querySelector('h3')).toHaveTextContent('Geistlich Pharma Wohlhausen');
+  expect(dialog.querySelector('h3')).toHaveTextContent('Geistlich Pharma Wolhusen');
   fireEvent.keyDown(dialog, { key: 'ArrowLeft' });
   expect(dialog.querySelector('img')).toHaveAttribute('src', '/projekte/coop-sarnen.webp');
 });

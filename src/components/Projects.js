@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import './Projects.css';
 
 const projects = [
-  { name: 'Geistlich Pharma Wohlhausen', file: 'geistlich-pharma-wohlhausen.webp' },
+  { name: 'Geistlich Pharma Wolhusen', file: 'geistlich-pharma-wohlhausen.webp' },
   { name: 'Pilatusmarkt Kriens', file: 'pilatusmarkt-kriens.webp' },
   { name: 'Jaeger LeCoultre Luzern', file: 'jaeger-lecoultre-luzern.webp' },
   { name: 'Migros Oberdorf', file: 'migros-oberdorf.webp' },
