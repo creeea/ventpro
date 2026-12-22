@@ -324,13 +324,7 @@ export function Offer() {
           </label>
         </div>
 
-        <p className="offer-privacy" id="offer-privacy">
-          Beim Absenden übermittelt Web3Forms Ihre Angaben an die Ventpro GmbH. Dabei können Ihre Daten
-          unter anderem in Indien und den USA bearbeitet werden. Mehr dazu in der{' '}
-          <a href="/datenschutz" target="_blank" rel="noopener noreferrer">Datenschutzerklärung</a> (neuer Tab).
-          Alternativ erreichen Sie uns direkt unter <a href="mailto:info@ventpro.ch">info@ventpro.ch</a>.
-        </p>
-        <button type="submit" className="hero-button offer-submit" aria-describedby="offer-privacy" disabled={!selected || status === 'sending'}>
+        <button type="submit" className="hero-button offer-submit" disabled={!selected || status === 'sending'}>
           {status === 'sending' ? 'Wird gesendet …' : 'Offerte anfordern'}
         </button>
         {status === 'hint' && (

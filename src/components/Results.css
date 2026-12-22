@@ -13,6 +13,8 @@
 }
 
 .results-grid {
+  max-width: 940px;
+  margin: 0 auto;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 30px;
@@ -123,5 +125,5 @@
 }
 
 @media (max-width: 760px) {
-  .results-grid { grid-template-columns: 1fr; max-width: 500px; margin: auto; }
+  .results-grid { grid-template-columns: 1fr; max-width: 500px; }
 }

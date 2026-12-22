@@ -68,12 +68,12 @@ test.each(['Privatpersonen', 'Verwaltungen', 'Unternehmen'])('shows the required
   }
 });
 
-test('links to privacy information from the footer and preserves the form in its tab', () => {
+test('keeps privacy information in the footer and removes the form notice', () => {
   window.history.replaceState({}, '', '/');
   const { container } = render(<App />);
   expect(container.querySelector('footer a[href="/datenschutz"]')).toHaveTextContent('Datenschutzerklärung');
-  expect(container.querySelector('form a[href="/datenschutz"]')).toHaveAttribute('target', '_blank');
-  expect(container.querySelector('form button[type="submit"]')).toHaveAccessibleDescription(/Web3Forms/);
+  expect(container.querySelector('form')).not.toHaveTextContent(/Web3Forms/);
+  expect(container.querySelector('form button[type="submit"]')).not.toHaveAttribute('aria-describedby', 'offer-privacy');
 });
 
 test('renders the privacy notice with all website providers', () => {

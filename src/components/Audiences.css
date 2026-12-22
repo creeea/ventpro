@@ -259,20 +259,6 @@ button.audience-card h3 {
   height: 18px;
 }
 
-.offer-privacy {
-  margin: 22px 0 0;
-  line-height: 1.65;
-  font-size: 0.95rem;
-  text-align: left;
-  overflow-wrap: anywhere;
-}
-
-.offer-privacy a {
-  color: #62d2ff;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
 .offer-submit {
   margin-top: 22px;
   cursor: pointer;
