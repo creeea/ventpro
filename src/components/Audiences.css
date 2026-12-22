@@ -310,12 +310,34 @@ button.audience-card h3 {
 
   .offer-groups,
   .offer-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    min-width: 0;
   }
 
   .offer-form {
-    margin-left: 10px;
-    margin-right: 10px;
-    padding: 20px;
+    padding: clamp(14px, 4vw, 20px);
+  }
+
+  .offer-form label {
+    min-width: 0;
+    font-size: 1rem;
+  }
+
+  .offer-groups label,
+  .offer-grid input,
+  .offer-grid textarea,
+  .offer-form .offer-submit {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: 52px;
+  }
+
+  .offer-grid textarea {
+    min-height: 138px;
+  }
+
+  .offer-form .offer-submit {
+    margin-top: 22px;
   }
 }
