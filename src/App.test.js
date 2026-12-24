@@ -128,11 +128,13 @@ test('lists individual projects and cycles through full photos', () => {
   dialog.showModal = jest.fn();
   fireEvent.click(cards[20]);
   expect(dialog.showModal).toHaveBeenCalled();
-  expect(dialog.querySelector('h3')).toHaveTextContent('Coop Sarnen');
+  expect(dialog.querySelector('h3')).toHaveTextContent('Alterswohnheim Sonne Inwil');
   fireEvent.click(dialog.querySelector('[aria-label="Nächstes Projekt"]'));
-  expect(dialog.querySelector('h3')).toHaveTextContent('Geistlich Pharma Wolhusen');
+  expect(dialog.querySelector('h3')).toHaveTextContent('WÜB Kleinwilhöhe Horw');
+  expect(cards[1]).toHaveTextContent('Pilatusmarkt Kriens');
+  expect(cards[2]).toHaveTextContent('Migros Papieri Cham');
   fireEvent.keyDown(dialog, { key: 'ArrowLeft' });
-  expect(dialog.querySelector('img')).toHaveAttribute('src', '/projekte/coop-sarnen.webp');
+  expect(dialog.querySelector('img')).toHaveAttribute('src', '/projekte/alterswohnheim-sonne-inwil.jpg');
 });
 
 test('all subpages are included in the sitemap and Netlify rewrites', () => {
